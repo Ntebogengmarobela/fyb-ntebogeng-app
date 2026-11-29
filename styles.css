@@ -187,10 +187,16 @@ img {
     /* background-color: rgb(255,255,255); */
     /* background-color: rgb(247, 147, 26); */
     background-color: transparent;
-   
-    
-   
+    /* color: rgb(255,255,255); */
+    color:rgb(247,147,26);
+    /* font-weight: bolder;
+    font-size: larger; */
+    justify-content: flex-end;
+    align-items: flex-end;
+    text-align: end;
+    font-size: 50px;
 }
+
 .calc-key-sec {
     display: flex;
     flex-direction: column;
