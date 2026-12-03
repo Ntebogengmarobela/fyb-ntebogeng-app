@@ -198,6 +198,10 @@ img {
     font-size: 50px;
 }
 
+input {
+    padding: 0 20px;
+}
+
 .calc-key-sec {
     display: flex;
     flex-direction: column;
@@ -247,6 +251,7 @@ img {
    
      align-items: center;
      justify-content: center;
+     cursor: pointer;
   
 }
 .btn-crcle-top {
@@ -257,6 +262,7 @@ img {
     background-color: rgb(130, 130, 134);
      align-items: center;
      justify-content: center;
+     cursor: pointer;
   
 }
 .btn-crcle-org{
@@ -275,6 +281,7 @@ img {
      justify-content: center;
      height: 86px;
     width: 86px;
+    cursor: pointer;
   
 }
 .digits {

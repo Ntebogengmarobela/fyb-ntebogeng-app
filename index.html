@@ -41,9 +41,15 @@
     <main>
       <section class="calc-frame">
         <span class="calc-title">Calculator</span>
-        
-        <input id="display" type="number" value="" class="calc-screen" readonly />
-       
+
+        <input
+          id="display"
+          type="text"
+          value="0"
+          class="calc-screen"
+          readonly
+        />
+
         <section class="calc-key-sec">
           <section class="btn-row">
             <button class="btn-crcle-top" onclick="clearInput()">
@@ -55,66 +61,71 @@
             <button class="btn-crcle-top">
               <span class="digits">&percnt;</span>
             </button>
-            <button class="btn-crcle-org">
+            <button
+              class="btn-crcle-org"
+              id="btndvsn"
+              onclick="divideBy()"
+              value="divide"
+            >
               <span class="digits">&divide;</span>
             </button>
           </section>
           <section class="btn-row">
-                <button class="btn-crcle" id="btn7" onclick="appendToDisplay('7')">
-                    <span class="digits">7</span>
-                </button>
-                <button class="btn-crcle" id="btn8" onclick="appendToDisplay('8')">
-                    <span class="digits">8</span>
-                </button>
-                <button class="btn-crcle" id="btn9" onclick="appendToDisplay('9')">
-                    <span class="digits">9</span>
-                </button>
-                <button class="btn-crcle-org">
-                    <span class="digits">&times;</span>
-                </button>
+            <button class="btn-crcle" id="btn7" onclick="appendToDisplay('7')">
+              <span class="digits">7</span>
+            </button>
+            <button class="btn-crcle" id="btn8" onclick="appendToDisplay('8')">
+              <span class="digits">8</span>
+            </button>
+            <button class="btn-crcle" id="btn9" onclick="appendToDisplay('9')">
+              <span class="digits">9</span>
+            </button>
+            <button class="btn-crcle-org">
+              <span class="digits">&times;</span>
+            </button>
+          </section>
+          <section class="btn-row">
+            <button class="btn-crcle" id="btn4" onclick="appendToDisplay('4')">
+              <span class="digits">4</span>
+            </button>
+            <button class="btn-crcle" id="btn-5" onclick="appendToDisplay('5')">
+              <span class="digits">5</span>
+            </button>
+            <button class="btn-crcle" id="btn6" onclick="appendToDisplay('6')">
+              <span class="digits">6</span>
+            </button>
+            <section class="btn-crcle-org">
+              <span class="digits">&minus;</span>
             </section>
-            <section class="btn-row">
-                <button class="btn-crcle" id="btn4" onclick="appendToDisplay('4')">
-                    <span class="digits">4</span> 
-                </button>
-                <button class="btn-crcle" id="btn-5" onclick="appendToDisplay('5')">
-                    <span class="digits">5</span>
-                </button>
-                <button class="btn-crcle" id="btn6" onclick="appendToDisplay('6')">
-                    <span class="digits">6</span>
-                </button>
-                <section class="btn-crcle-org">
-                    <span class="digits">&minus;</span>
-                </section>
-            </section>
-            <section class="btn-row">
-                <button class="btn-crcle" id="btn1" onclick="appendToDisplay('1')">
-                    <span class="digits">1</span>
-                </button>
-                <button class="btn-crcle" id="btn2" onclick="appendToDisplay(2)">
-                    <span class="digits">2</span>
-                </button>
-                <button class="btn-crcle" id="btn3" onclick="appendToDisplay('3')">
-                    <span class="digits">3</span>
-                </button>
-                <button class="btn-crcle-org">
-                    <span class="digits">+</span>
-                </button>
-            </section>
-            <section class="btn-row">
-                <button class="btn-crcle">
-                    <span class="digits">&plus;&sol;&minus; </span>
-                </button>
-                <button class="btn-crcle" id="btn0" onclick="appendToDisplay('0')">
-                    <span class="digits">0</span>
-                </button>
-                <button class="btn-crcle">
-                    <span class="digits">&comma;</span>
-                </button>
-                <button class="btn-crcle-org">
-                    <span class="digits">&equals;</span>
-                </button>
-            </section>
+          </section>
+          <section class="btn-row">
+            <button class="btn-crcle" id="btn1" onclick="appendToDisplay('1')">
+              <span class="digits">1</span>
+            </button>
+            <button class="btn-crcle" id="btn2" onclick="appendToDisplay(2)">
+              <span class="digits">2</span>
+            </button>
+            <button class="btn-crcle" id="btn3" onclick="appendToDisplay('3')">
+              <span class="digits">3</span>
+            </button>
+            <button class="btn-crcle-org">
+              <span class="digits">+</span>
+            </button>
+          </section>
+          <section class="btn-row">
+            <button class="btn-crcle">
+              <span class="digits">&plus;&sol;&minus; </span>
+            </button>
+            <button class="btn-crcle" id="btn0" onclick="appendToDisplay('0')">
+              <span class="digits">0</span>
+            </button>
+            <button class="btn-crcle">
+              <span class="digits">&comma;</span>
+            </button>
+            <button class="btn-crcle-org">
+              <span class="digits">&equals;</span>
+            </button>
+          </section>
         </section>
       </section>
     </main>
@@ -124,13 +135,40 @@
       <span>Devoloped by: Ntebogeng Marobela</span>
     </footer>
     <script>
-      const display = document.getElementById('display')
+      const display = document.getElementById("display");
       function appendToDisplay(input) {
-        display.value += input;
+        if(display.value === "0") {
+          display.value = input;
+        } else {
+          display.value += input;
+        }
       }
       function clearInput(input) {
-        display.value="";
+        const display = document.getElementById("display");
+        if(display.value.length > 1) {
+          display.value =display.value.slice(0, -1);
+        } else {
+          display.value ="0";
+        }
+      
+        // display.value = display.value.slice(0, -1);
       }
+      
+    
+      // function appendToDisplay(input) {
+      //   display.value += input;
+      // }
+
+      // function onclick(input) {
+      //   display.value = "";
+      // }
+
+      // function clearInput(input) {
+      //   display.value = "";
+      // }
+      // function divideBy() {
+
+      // }
     </script>
   </body>
 </html>
