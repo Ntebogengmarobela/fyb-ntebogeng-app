@@ -62,7 +62,11 @@
             <button class="btn-crcle-top" onclick="appendToDisplay('&percnt;')">
               <span class="digits">&percnt;</span>
             </button>
-            <button class="btn-crcle-org" id="btndvsn"  onclick="appendToDisplay('&divide;')">
+            <button
+              class="btn-crcle-org"
+              id="btndvsn"
+              onclick="appendToDisplay('&divide;')"
+            >
               <span class="digits">&divide;</span>
             </button>
           </section>
@@ -76,7 +80,11 @@
             <button class="btn-crcle" id="btn9" onclick="appendToDisplay('9')">
               <span class="digits">9</span>
             </button>
-            <button class="btn-crcle-org" id="btnx"  onclick="appendToDisplay('&times;')">
+            <button
+              class="btn-crcle-org"
+              id="btnx"
+              onclick="appendToDisplay('&times;')"
+            >
               <span class="digits">&times;</span>
             </button>
           </section>
@@ -90,7 +98,11 @@
             <button class="btn-crcle" id="btn6" onclick="appendToDisplay('6')">
               <span class="digits">6</span>
             </button>
-            <button class="btn-crcle-org" id="btnsub" onclick="appendToDisplay('&minus;')">
+            <button
+              class="btn-crcle-org"
+              id="btnsub"
+              onclick="appendToDisplay('&minus;')"
+            >
               <span class="digits">&minus;</span>
             </button>
           </section>
@@ -104,11 +116,15 @@
             <button class="btn-crcle" id="btn3" onclick="appendToDisplay('3')">
               <span class="digits">3</span>
             </button>
-            <button class="btn-crcle-org" id="btnadd" onclick="appendToDisplay('&plus;')">
+            <button
+              class="btn-crcle-org"
+              id="btnadd"
+              onclick="appendToDisplay('&plus;')"
+            >
               <span class="digits">&plus;</span>
             </button>
           </section>
-          <section class="btn-row" >
+          <section class="btn-row">
             <button class="btn-crcle">
               <span class="digits">&plus;&sol;&minus;</span>
             </button>
@@ -118,7 +134,7 @@
             <button class="btn-crcle" onclick="appendToDisplay('&comma;')">
               <span class="digits">&comma;</span>
             </button>
-            <button class="btn-crcle-org">
+            <button class="btn-crcle-org" onclick="calculate()">
               <span class="digits">&equals;</span>
             </button>
           </section>
@@ -131,7 +147,6 @@
       <span>Devoloped by: Ntebogeng Marobela</span>
     </footer>
     <script>
-
       // calculator display 0 by dafault unless pressed
       function appendToDisplay(input) {
         const display = document.getElementById("display");
@@ -140,10 +155,10 @@
         if (operators.includes(input) && operators.includes(lastChar)) {
           return;
         }
-        if (display.value === "0" && !operators.includes(input)){
+        if (display.value === "0" && !operators.includes(input)) {
           display.value = input;
         } else {
-          display.value += input
+          display.value += input;
         }
         // if (display.value === "0") {
         //   display.value = input;
@@ -151,7 +166,7 @@
         //   display.value += input;
         // }
       }
-   
+
       // backspace display erase one value at a time until it reaches 0
       function clearInput(input) {
         const display = document.getElementById("display");
@@ -174,6 +189,28 @@
         const span = btnAC.querySelector(".digits");
         span.textContent = span.textContent.trim() === "AC" ? "C" : "AC";
       });
+      function calculate(input) {
+        const display = document.getElementById("display");
+        try {
+          let expression = display.value
+            .replace(/-/g, "-")
+            .replace(/×/g, "*")
+            .replace(/÷/g, "/")
+            .replace(/,/g, ".")
+            .replace(/%/g, "/100");
+
+          let result = eval(expression);
+          display.value = String(result).replace(/\./g, ",");
+
+          setTimeout(() => {
+            alert(`Your ₿alance is: ${display.value} - you're not unblanced anymore!`);
+          }, 100);
+
+
+        } catch (error) {
+          display.value = "Error";
+        }
+      }
     </script>
   </body>
 </html>
